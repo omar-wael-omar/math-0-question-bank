@@ -170,9 +170,9 @@
      "correct_index": 0,
      "expected_final_latex": "\\frac{3}{\\sqrt5}=\\frac{3\\sqrt5}{5}",
      "checkpoints": [
-      "Multiply numerator and denominator by sqrt(5)",
-      "Denominator: sqrt(5)\\cdotsqrt(5)=5",
-      "Result: 3sqrt(5)/5"
+      "Multiply numerator and denominator by \\sqrt5",
+      "Denominator: \\sqrt5\\cdot\\sqrt5=5",
+      "Result: \\dfrac{3\\sqrt5}{5}"
      ],
      "hint": "Multiply top and bottom by the root in the denominator."
     },
@@ -11896,7 +11896,7 @@
      "correct_index": 0,
      "expected_final_latex": "\\text{True}",
      "checkpoints": [
-      "\\text{With }W\\text{ an expression in }x,\\ aW^2+bW+c=0\\text{ is quadratic in }W",
+      "\\text{With }W\\text{ an expression in }x, aW^2+bW+c=0\\text{ is quadratic in }W",
       "\\text{True}"
      ],
      "hint": "Quadratic type means quadratic in some expression W."

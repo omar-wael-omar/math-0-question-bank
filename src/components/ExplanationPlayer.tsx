@@ -420,7 +420,7 @@ export function ExplanationPlayer({
           <p
             dir="rtl"
             lang="ar"
-            className="border-t border-[var(--border)] bg-[#f7f1e3] px-4 py-3 text-right text-[15px] leading-relaxed font-semibold sm:px-6"
+            className="border-t border-[var(--border)] bg-[#f7f1e3] px-4 py-3 text-right text-[15px] leading-relaxed font-semibold break-words sm:px-6"
           >
             {steps[segment]?.caption}
           </p>

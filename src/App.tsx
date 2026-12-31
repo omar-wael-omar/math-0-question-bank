@@ -3298,6 +3298,11 @@ function wrapEnglishWords(source: string): string {
           // A word right after a backslash is a LaTeX command name.
           if (!pre && offset > 0 && whole[offset - 1] === "\\") return match;
           if (MATH_WORDS.has(word.toLowerCase())) return match;
+          // No surrounding space = part of the math itself (e.g. the
+          // "xh" in \dfrac{2xh+h^2}{h} or "mn" in a^{mn}); wrapping
+          // those in \text{} splits the expression inside its braces
+          // and KaTeX then fails to parse the step.
+          if (!pre && !post) return match;
           return `\\text{${pre}${word}${post}}`;
         },
       );
