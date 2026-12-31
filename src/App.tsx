@@ -908,9 +908,9 @@ function Sidebar({
   const [confirmReset, setConfirmReset] = useState(false);
   // Course lessons live in a collapsible folder; it opens by itself
   // when you are inside a course lesson, and can be closed any time.
-  const [folderOpen, setFolderOpen] = useState(
-    view === "question" && !FEATURED_LESSON_IDS.includes(currentLessonId),
-  );
+  // Open by default: with the folder closed at the bottom of the
+  // sidebar, students could not find the course lessons at all.
+  const [folderOpen, setFolderOpen] = useState(true);
   useEffect(() => {
     if (view === "question" && !FEATURED_LESSON_IDS.includes(currentLessonId)) {
       setFolderOpen(true);
@@ -923,6 +923,7 @@ function Sidebar({
   );
   return (
     <div className="flex h-full flex-col bg-[linear-gradient(180deg,#0e6b62,#0a4a44)] text-white">
+      <div className="min-h-0 flex-1 overflow-y-auto">
       <div className="px-5 pt-safe">
         <button
           type="button"
@@ -1073,15 +1074,15 @@ function Sidebar({
         </button>
       </div>
 
-      <nav aria-label="Lessons" className="mt-4 flex-1 overflow-y-auto px-3 pb-3">
+      <nav aria-label="Lessons" className="mt-4 px-3 pb-3">
         <button
           type="button"
           onClick={() => setFolderOpen((v) => !v)}
           aria-expanded={folderOpen}
           aria-label="Course lessons folder"
-          className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2.5 text-left hover:bg-white/[0.07]"
+          className="flex w-full items-center gap-2.5 rounded-2xl border border-white/15 bg-white/[0.06] px-3.5 py-3 text-left hover:bg-white/[0.1]"
         >
-          <Folder className="h-5 w-5 shrink-0 text-[#7fc8bc]" />
+          <Folder className="h-5 w-5 shrink-0 text-[#e8a33d]" />
           <span className="min-w-0 flex-1">
             <span className="block text-sm font-extrabold">Course lessons</span>
             <span className="block text-xs text-white/45">
@@ -1145,8 +1146,9 @@ function Sidebar({
         </ul>
         )}
       </nav>
+      </div>
 
-      <div className="border-t border-white/10 px-5 py-4 pb-safe">
+      <div className="shrink-0 border-t border-white/10 px-5 py-4 pb-safe">
         <button
           type="button"
           onClick={onHowToUse}
