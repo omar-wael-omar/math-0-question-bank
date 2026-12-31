@@ -1024,54 +1024,6 @@ function Sidebar({
             </button>
           );
         })}
-        <div className="mt-3">
-          <button
-            type="button"
-            onClick={onOpenMissed}
-            aria-current={view === "missed" ? "true" : undefined}
-            className={`rounded-2xl border p-3 text-left transition-colors ${
-              view === "missed"
-                ? "border-white bg-white text-[#123332]"
-                : "border-white/15 bg-white/[0.06] text-white hover:bg-white/[0.1]"
-            }`}
-          >
-            <span className="flex items-center gap-1.5 text-sm leading-tight font-extrabold">
-              <CircleX className="h-4 w-4 shrink-0 text-[#e8a33d]" />
-              Missed
-              {missedCount > 0 && (
-                <span className="ml-auto rounded-full bg-red-500 px-2 py-0.5 text-xs font-extrabold text-white tabular-nums">
-                  {missedCount}
-                </span>
-              )}
-            </span>
-            <span className={`mt-1 block text-xs font-semibold ${view === "missed" ? "text-[#5f6f6a]" : "text-white/55"}`}>
-              Your wrong questions
-            </span>
-          </button>
-        </div>
-        <button
-          type="button"
-          onClick={onOpenCheated}
-          aria-current={view === "cheated" ? "true" : undefined}
-          className={`mt-2 w-full rounded-2xl border p-3 text-left transition-colors ${
-            view === "cheated"
-              ? "border-white bg-white text-[#123332]"
-              : "border-amber-400/40 bg-amber-400/10 text-white hover:bg-amber-400/20"
-          }`}
-        >
-          <span className="flex items-center gap-1.5 text-sm leading-tight font-extrabold">
-            <Eye className="h-4 w-4 shrink-0 text-amber-400" />
-            <span dir="rtl" lang="ar">أسئلة غشتها 😂</span>
-            {cheatedCount > 0 && (
-              <span className="ml-auto rounded-full bg-amber-400 px-2 py-0.5 text-xs font-extrabold text-[#123332] tabular-nums">
-                {cheatedCount}
-              </span>
-            )}
-          </span>
-          <span className={`mt-1 block text-xs font-semibold ${view === "cheated" ? "text-[#5f6f6a]" : "text-white/55"}`}>
-            Peeked the video, not solved yet
-          </span>
-        </button>
       </div>
 
       <nav aria-label="Lessons" className="mt-4 px-3 pb-3">
@@ -1146,6 +1098,56 @@ function Sidebar({
         </ul>
         )}
       </nav>
+      <div className="px-5 pb-4">
+        <div className="mt-3">
+          <button
+            type="button"
+            onClick={onOpenMissed}
+            aria-current={view === "missed" ? "true" : undefined}
+            className={`w-full rounded-2xl border p-3 text-left transition-colors ${
+              view === "missed"
+                ? "border-white bg-white text-[#123332]"
+                : "border-white/15 bg-white/[0.06] text-white hover:bg-white/[0.1]"
+            }`}
+          >
+            <span className="flex items-center gap-1.5 text-sm leading-tight font-extrabold">
+              <CircleX className="h-4 w-4 shrink-0 text-[#e8a33d]" />
+              Missed
+              {missedCount > 0 && (
+                <span className="ml-auto rounded-full bg-red-500 px-2 py-0.5 text-xs font-extrabold text-white tabular-nums">
+                  {missedCount}
+                </span>
+              )}
+            </span>
+            <span className={`mt-1 block text-xs font-semibold ${view === "missed" ? "text-[#5f6f6a]" : "text-white/55"}`}>
+              Your wrong questions
+            </span>
+          </button>
+        </div>
+        <button
+          type="button"
+          onClick={onOpenCheated}
+          aria-current={view === "cheated" ? "true" : undefined}
+          className={`mt-2 w-full rounded-2xl border p-3 text-left transition-colors ${
+            view === "cheated"
+              ? "border-white bg-white text-[#123332]"
+              : "border-amber-400/40 bg-amber-400/10 text-white hover:bg-amber-400/20"
+          }`}
+        >
+          <span className="flex items-center gap-1.5 text-sm leading-tight font-extrabold">
+            <Eye className="h-4 w-4 shrink-0 text-amber-400" />
+            <span dir="rtl" lang="ar">أسئلة غشتها 😂</span>
+            {cheatedCount > 0 && (
+              <span className="ml-auto rounded-full bg-amber-400 px-2 py-0.5 text-xs font-extrabold text-[#123332] tabular-nums">
+                {cheatedCount}
+              </span>
+            )}
+          </span>
+          <span className={`mt-1 block text-xs font-semibold ${view === "cheated" ? "text-[#5f6f6a]" : "text-white/55"}`}>
+            Peeked the video, not solved yet
+          </span>
+        </button>
+      </div>
       </div>
 
       <div className="shrink-0 border-t border-white/10 px-5 py-4 pb-safe">
