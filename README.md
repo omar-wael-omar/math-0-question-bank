@@ -71,3 +71,10 @@ essential content in the center square-safe zone so WhatsApp's
 cropped thumbnail keeps it fully visible. WhatsApp caches previews
 per URL, so old chats keep the old image; new sends pick up the new
 one (a one-time cache-bust query on the shared URL forces a refresh).
+
+## Dashboard counters
+
+The tutorial buttons «تخطي الشرح» (`tutorial-skip`) and «يلا نبدأ»
+(`start-solving`) increment Abacus counters in namespace
+`omar-math0-j2xsjtwychkq` (fire-and-forget, no personal data), read by the
+dashboard on Omar's personal site. Counting started 2026-12-31 from zero.

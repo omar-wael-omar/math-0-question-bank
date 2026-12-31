@@ -45,6 +45,22 @@ import {
 // transparent background so it blends into the site palette.
 import { omarLogo, omarLogoMarkWhite, omarLogoWhite } from "./assets/logos";
 
+// Click counters for Omar's personal-site dashboard (Abacus counter API),
+// same mechanism as the Math 1 site but its own namespace so the two
+// sites' numbers never mix. Fire-and-forget: never blocks the button,
+// fails silently offline, sends no personal data.
+const COUNTER_NAMESPACE = "omar-math0-j2xsjtwychkq";
+function countClick(counter: "tutorial-skip" | "start-solving") {
+  try {
+    void fetch(
+      `https://abacus.jasoncameron.dev/hit/${COUNTER_NAMESPACE}/${counter}`,
+      { keepalive: true },
+    ).catch(() => {});
+  } catch {
+    /* ignore */
+  }
+}
+
 /* ---------------- Missed Questions ----------------
    Missed Questions is local only: question ids the visitor got wrong
    (wrong last-step choice, including Final Boss wrong answers),
@@ -2396,6 +2412,7 @@ function Tutorial({ onClose }: { onClose: () => void }) {
               type="button"
               onClick={() => {
                 if (isLast) {
+                  countClick("start-solving");
                   onClose();
                 } else {
                   setStep((n) => Math.min(total - 1, n + 1));
@@ -2412,6 +2429,7 @@ function Tutorial({ onClose }: { onClose: () => void }) {
           <button
             type="button"
             onClick={() => {
+              countClick("tutorial-skip");
               onClose();
             }}
             className="mt-3 flex h-14 w-full items-center justify-center gap-2.5 rounded-2xl bg-[#e8a33d] px-6 text-lg font-extrabold text-[#123332] transition-colors hover:bg-[#dd942f]"
